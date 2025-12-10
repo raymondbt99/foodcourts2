@@ -1,11 +1,16 @@
 services:
   app:
     build: .
-    container_name: web_foodcourts1
+    container_name: web_foodcourts2
     ports:
-      - "3000:3000"
+      - "3002:3000"
     env_file:
       - .env
     environment:
       - NODE_ENV=production
+      - PORT=3000  # ← Tambahkan ini
     restart: unless-stopped
+    # Untuk debugging, bisa tambahkan:
+    stdin_open: true
+    tty: true
+

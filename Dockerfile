@@ -17,4 +17,5 @@ RUN npm run build
 # Expose port
 EXPOSE 3000
 
-# Start the app
+# Command untuk menjalankan aplikasi
+CMD ["npx", "next", "start", "-p", "3000"]
