@@ -1,11 +1,9 @@
-'use client'
-
-import { Home } from 'lucide-react'
+import { Home, QrCode } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Header() {
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
+    <header className="bg-white shadow-sm">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
@@ -14,7 +12,13 @@ export default function Header() {
           </Link>
           
           <div className="flex items-center space-x-4">
-            <span className="text-gray-600">Pilih stand favoritmu!</span>
+            <Link
+              href="/scan"
+              className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            >
+              <QrCode className="h-5 w-5 mr-2" />
+              Scan QR Code
+            </Link>
           </div>
         </div>
       </div>
