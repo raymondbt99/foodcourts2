@@ -2,6 +2,7 @@
 
 import { ShoppingCart, Check } from 'lucide-react'
 import { useState } from 'react'
+import { useCart } from '@/app/context/CartContext'
 
 interface MenuCardProps {
   menu: {
@@ -14,11 +15,13 @@ interface MenuCardProps {
     category: string
   }
   standId: number
+  standName: string
 }
 
-export default function MenuCard({ menu, standId }: MenuCardProps) {
+export default function MenuCard({ menu, standId, standName }: MenuCardProps) {
   const [quantity, setQuantity] = useState(1)
   const [isAdded, setIsAdded] = useState(false)
+  const { addToCart } = useCart()
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('id-ID', {
@@ -29,11 +32,18 @@ export default function MenuCard({ menu, standId }: MenuCardProps) {
   }
 
   const handleAddToCart = () => {
+    addToCart({
+      id: menu.id,
+      name: menu.name,
+      price: menu.price,
+      standId,
+      standName,
+      image_url: menu.image_url || null,
+      category: menu.category
+    })
+    
     setIsAdded(true)
     setTimeout(() => setIsAdded(false), 2000)
-    
-    // Here you would typically add to cart context/state
-    console.log('Added to cart:', { menu, quantity, standId })
   }
 
   return (
